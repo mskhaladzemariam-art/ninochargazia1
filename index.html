@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090b12" />
+  <title>Nino Chargazia — A World of Stories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root{--ink:#090b12;--paper:#f1eee5;--muted:#a3a5ad;--lime:#d8ff68;--coral:#ff8d7e;--mono:"DM Mono",monospace;--display:"Space Grotesk",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--display)}button{font:inherit;cursor:pointer;color:inherit}#world{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}.app{position:fixed;inset:0;opacity:0;transition:opacity .8s}.app.ready{opacity:1}.loading{position:fixed;inset:0;background:#090b12;z-index:100;display:grid;place-content:center;justify-items:center;gap:20px;transition:opacity .6s}.loading.hide{opacity:0;pointer-events:none}.loading-mark{font:700 30px var(--display);letter-spacing:-.08em}.loading-mark span{color:var(--lime);font-size:20px;margin-left:8px}.loading p{font:9px var(--mono);letter-spacing:.16em;color:#858894}.loading-line{width:180px;height:1px;background:#333744;overflow:hidden}.loading-line i{display:block;width:45%;height:100%;background:var(--lime);animation:load 1.2s infinite ease-in-out}@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(230%)}}
+.hud-top{position:absolute;left:0;right:0;top:0;height:74px;padding:0 4vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20;background:linear-gradient(#090b12a8,transparent)}.logo{font-size:13px;font-weight:700;letter-spacing:-.04em;text-decoration:none;color:var(--paper)}.logo span{font:9px var(--mono);vertical-align:top;margin-left:4px}.hud-location{font:9px var(--mono);letter-spacing:.14em;color:#c5c6c9;display:flex;align-items:center;gap:10px}.hud-location i{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}.sound-button{border:1px solid #ffffff38;background:#090b1270;padding:9px 12px;font:9px var(--mono);letter-spacing:.08em}.sound-button b{color:var(--lime);font-weight:400;margin-left:6px}
+.welcome{position:absolute;inset:0;z-index:5;background:radial-gradient(ellipse at 68% 45%,#252b40a8,transparent 45%),linear-gradient(110deg,#090b12f5 15%,#090b12b8 70%,#090b1270);padding:16vh 10vw 7vh;display:flex;flex-direction:column;justify-content:center;transition:opacity .8s,transform .8s}.welcome.hide{opacity:0;pointer-events:none;transform:scale(1.04)}.welcome-tag,.welcome-foot,.panel-kicker,.panel-top,.panel-footer,.movement-help,.discoveries,.mini-map-label,.help-keys{font:9px var(--mono);letter-spacing:.13em}.welcome-tag{color:var(--lime);margin-bottom:35px}.welcome h1{font:600 clamp(4.5rem,10vw,9.4rem)/.86 var(--display);letter-spacing:-.095em;margin:0 0 28px;max-width:780px}.welcome h1 em{font-family:Georgia,serif;color:var(--coral);font-weight:400;letter-spacing:-.09em}.welcome>p{font-size:15px;color:#c0c2c9;max-width:330px;line-height:1.65;margin:0 0 28px}.start-button{align-self:flex-start;background:var(--lime);color:#10120d;border:0;padding:16px 19px;font:10px var(--mono);letter-spacing:.09em;display:flex;gap:45px;align-items:center;transition:.25s}.start-button span{font-size:18px}.start-button:hover{background:var(--paper);transform:translateY(-3px)}.welcome-foot{position:absolute;bottom:32px;left:10vw;right:10vw;display:flex;justify-content:space-between;color:#858995;font-size:8px}.welcome-orbit{position:absolute;width:50vw;height:50vw;right:-7vw;top:15%;border:1px solid #d8ff6825;border-radius:50%;pointer-events:none}.welcome-orbit:before,.welcome-orbit:after{content:"";position:absolute;border:1px solid #ff8d7e25;border-radius:50%;inset:12%}.welcome-orbit:after{inset:25%;border-color:#ffffff1b}
+.crosshair{position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);opacity:.65;pointer-events:none}.crosshair i,.crosshair b{position:absolute;background:#fff;width:1px;height:22px;left:10px;top:0}.crosshair b{width:22px;height:1px;left:0;top:10px}.center-prompt{position:absolute;top:calc(50% + 30px);left:50%;transform:translateX(-50%);background:#090b12d9;border:1px solid #d8ff6866;padding:9px 13px;display:none;gap:10px;white-space:nowrap}.center-prompt.show{display:flex}.center-prompt span{color:var(--lime);font:10px var(--mono)}.center-prompt b{font:9px var(--mono);font-weight:400;color:#e7e6df;letter-spacing:.08em}
+.zone-toast{position:absolute;left:50%;top:18%;transform:translate(-50%,-10px);opacity:0;transition:.5s;text-align:center;font:10px var(--mono);letter-spacing:.18em;color:var(--lime);text-shadow:0 2px 12px #000}.zone-toast.show{opacity:1;transform:translate(-50%,0)}
+.mini-map-label{position:absolute;left:4vw;top:92px;color:#ffffff88;font-size:8px}.mini-map-label span{color:var(--lime);font-size:13px;margin-left:6px}
+.bottom-hud{position:absolute;left:4vw;right:4vw;bottom:27px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.movement-help,.discoveries{color:#c5c6cc;font-size:8px}.movement-help span{color:var(--lime);border:1px solid #ffffff40;padding:6px 7px;margin-right:7px}.movement-help i{display:inline-block;width:18px}.discoveries{border:1px solid #ffffff35;background:#090b1270;padding:10px 13px}.discoveries span{color:var(--lime);font-size:13px;margin-right:3px}
+.info-panel{position:absolute;right:3.5vw;top:50%;transform:translate(110%,-50%);width:min(440px,calc(100vw - 35px));max-height:82vh;overflow:auto;background:#f0eee7;color:#11131a;padding:31px 34px 22px;z-index:8;box-shadow:12px 14px 0 #d8ff68;transition:transform .55s cubic-bezier(.2,.8,.2,1)}.info-panel.open{transform:translate(0,-50%)}.close-panel,.modal-x{position:absolute;right:18px;top:12px;border:0;background:none;color:#171920;font-size:29px}.panel-top{display:flex;justify-content:space-between;color:#777982;font-size:8px}.panel-dot{width:7px;height:7px;border-radius:50%;background:#8da94c}.panel-icon{font-size:42px;color:#ed786e;margin:30px 0 9px}.panel-kicker{color:#75833e;font-size:8px}.info-panel h2,.help-modal h2{font:600 clamp(2.4rem,5vw,3.6rem)/.93 var(--display);letter-spacing:-.08em;margin:10px 0 20px}.panel-body{font-size:13px;line-height:1.75;color:#484a50}.panel-body p{margin:0 0 13px}.panel-body strong{color:#11131a}.panel-body a{color:#394fc3;text-decoration:underline}.panel-body .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.panel-body .tag{border:1px solid #c6c4bc;padding:6px 9px;border-radius:20px;font:9px var(--mono)}.panel-footer{border-top:1px solid #d0cec5;margin-top:22px;padding-top:16px;display:flex;justify-content:space-between;align-items:center;color:#777;font-size:7px}.panel-footer button{background:#11131a;color:var(--lime);border:0;padding:11px 12px;font:8px var(--mono)}
+.help-button{position:absolute;right:4vw;bottom:30px;background:#090b12a8;border:1px solid #ffffff55;padding:10px 12px;font:8px var(--mono);letter-spacing:.08em}.help-modal{position:absolute;z-index:9;left:50%;top:50%;transform:translate(-50%,-50%) scale(.95);opacity:0;pointer-events:none;width:min(400px,calc(100vw - 34px));padding:32px;background:#f0eee7;color:#11131a;box-shadow:12px 14px 0 var(--lime);transition:.3s}.help-modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}.help-modal>button:first-child{position:absolute;right:15px;top:10px;border:0;background:none;font-size:28px}.help-modal h2{margin-bottom:14px}.help-modal>p:not(.panel-kicker){font-size:13px;line-height:1.7;color:#505158}.help-keys{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:20px 0;font-size:8px}.help-keys span{padding:7px;border:1px solid #aaa}.help-modal #gotIt{border:0;background:#11131a;color:var(--lime);padding:13px 15px;font:9px var(--mono)}
+.mobile-controls{display:none}
+@media(max-width:700px){.hud-top{height:60px;padding:0 5vw}.hud-location{font-size:7px}.welcome{padding:16vh 7vw 9vh}.welcome h1{font-size:clamp(4.2rem,17vw,6.4rem)}.welcome-foot{left:7vw;right:7vw;bottom:22px;font-size:6px;gap:10px}.welcome-foot span:first-child{display:none}.welcome-orbit{width:90vw;height:90vw;right:-40vw;top:24%}.bottom-hud{left:5vw;right:5vw;bottom:18px}.movement-help{display:none}.discoveries{font-size:7px}.mini-map-label{left:5vw;top:75px}.help-button{right:5vw;bottom:17px;font-size:7px}.info-panel{right:14px;width:calc(100vw - 28px);padding:25px 23px 18px;max-height:76vh;box-shadow:7px 8px 0 var(--lime)}.panel-icon{margin:19px 0 6px}.panel-footer{font-size:6px}.mobile-controls{display:block;position:absolute;bottom:60px;left:18px;right:18px;pointer-events:none}.dpad{width:115px;pointer-events:auto}.dpad button{width:35px;height:35px;background:#090b1299;border:1px solid #ffffff66;color:#fff;margin:2px;font-size:12px}.dpad>button{display:block;margin:0 auto 3px}.dpad div{display:flex;justify-content:center}.mobile-controls #mobileExplore{position:absolute;right:0;bottom:15px;pointer-events:auto;border:1px solid var(--lime);background:#090b12c9;color:var(--lime);padding:15px 18px;font:9px var(--mono)}.look-note{position:absolute;right:0;top:-25px;color:#ffffff80;font:7px var(--mono);letter-spacing:.08em}.crosshair{opacity:.35}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  </style>
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div id="loading" class="loading">
+    <div class="loading-mark">NC<span>✳</span></div>
+    <div class="loading-line"><i></i></div>
+    <p>BUILDING A LITTLE WORLD...</p>
+  </div>
+
+  <div id="app" class="app">
+    <canvas id="world"></canvas>
+    <header class="hud-top">
+      <a class="logo" href="#" aria-label="Nino Chargazia home">NINO CHARGAZIA<span>®</span></a>
+      <div class="hud-location"><i></i><span id="locationName">THE ATRIUM</span></div>
+      <button id="soundButton" class="sound-button">SOUND <b>OFF</b></button>
+    </header>
+
+    <section class="welcome" id="welcome">
+      <div class="welcome-tag">AN INTERACTIVE PORTFOLIO · 2026</div>
+      <h1>Step into<br><em>my world.</em></h1>
+      <p>A space for stories, ideas, and the things that make me curious.</p>
+      <button id="startButton" class="start-button">ENTER EXPERIENCE <span>↗</span></button>
+      <div class="welcome-foot"><span>BEST EXPERIENCED WITH HEADPHONES</span><span>DESKTOP · WASD + MOUSE</span></div>
+      <div class="welcome-orbit"></div>
+    </section>
+
+    <div class="crosshair" id="crosshair"><i></i><b></b></div>
+    <div class="center-prompt" id="centerPrompt"><span>PRESS E</span><b>TO DISCOVER</b></div>
+    <div class="zone-toast" id="zoneToast"></div>
+    <div class="mini-map-label">EXPLORE FOUR WORLDS <span>↘</span></div>
+
+    <div class="bottom-hud">
+      <div class="movement-help"><span>W A S D</span> MOVE <i></i><span>MOUSE</span> LOOK <i></i><span>E</span> EXPLORE</div>
+      <div class="discoveries"><span id="foundCount">0</span> / 8 DISCOVERED</div>
+    </div>
+
+    <div class="mobile-controls" id="mobileControls">
+      <div class="dpad">
+        <button data-move="forward">▲</button>
+        <div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div>
+      </div>
+      <button id="mobileExplore">EXPLORE</button>
+      <div class="look-note">DRAG THE RIGHT SIDE TO LOOK</div>
+    </div>
+
+    <aside class="info-panel" id="infoPanel" aria-hidden="true">
+      <button id="closePanel" class="close-panel" aria-label="Close information">×</button>
+      <div class="panel-top"><span id="panelNumber">DISCOVERY 01 / 08</span><span class="panel-dot"></span></div>
+      <div class="panel-icon" id="panelIcon">✳</div>
+      <p class="panel-kicker" id="panelKicker">A LITTLE ABOUT ME</p>
+      <h2 id="panelTitle">Hello, I'm Nino.</h2>
+      <div class="panel-body" id="panelBody"></div>
+      <div class="panel-footer"><span>TAKE YOUR TIME · LOOK AROUND</span><button id="nextDiscovery">NEXT DISCOVERY ↗</button></div>
+    </aside>
+
+    <div class="help-modal" id="helpModal">
+      <button id="closeHelp">×</button>
+      <p class="panel-kicker">HOW TO EXPLORE</p>
+      <h2>Curiosity is<br>your compass.</h2>
+      <p>Move through the world and approach glowing objects. When a discovery appears, press <b>E</b> to reveal a part of my story.</p>
+      <div class="help-keys"><span>W A S D</span> MOVE <span>MOUSE</span> LOOK <span>E</span> OPEN</div>
+      <button id="gotIt">GOT IT — LET'S GO ↗</button>
+    </div>
+    <button class="help-button" id="helpButton">? HOW TO PLAY</button>
+  </div>
+  <script type="module">
+import * as THREE from "three";
+
+const canvas=document.querySelector("#world");
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x090b12);
+scene.fog=new THREE.FogExp2(0x090b12,0.012);
+const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,180);
+camera.position.set(0,1.65,10);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.12;
+
+scene.add(new THREE.HemisphereLight(0xb9c7e8,0x17121b,1.25));
+const keyLight=new THREE.DirectionalLight(0xffe8cb,2.1);keyLight.position.set(-8,15,10);keyLight.castShadow=true;keyLight.shadow.mapSize.set(1024,1024);scene.add(keyLight);
+const fill=new THREE.PointLight(0x596dff,24,48);fill.position.set(0,7,0);scene.add(fill);
+
+const mats={
+ floor:new THREE.MeshStandardMaterial({color:0x171c2b,roughness:.78,metalness:.12}),
+ wall:new THREE.MeshStandardMaterial({color:0x242b3c,roughness:.82}),
+ dark:new THREE.MeshStandardMaterial({color:0x0b0f1a,roughness:.42,metalness:.35}),
+ lime:new THREE.MeshStandardMaterial({color:0xd8ff68,emissive:0x6c8d22,emissiveIntensity:.55,roughness:.32}),
+ coral:new THREE.MeshStandardMaterial({color:0xff897c,emissive:0x60221e,emissiveIntensity:.28,roughness:.35}),
+ blue:new THREE.MeshStandardMaterial({color:0x607cff,emissive:0x182c9b,emissiveIntensity:.35,roughness:.35}),
+ cream:new THREE.MeshStandardMaterial({color:0xece6d6,roughness:.55}),
+ gold:new THREE.MeshStandardMaterial({color:0xc89f62,metalness:.72,roughness:.28}),
+ glass:new THREE.MeshPhysicalMaterial({color:0x8aa9e8,transparent:true,opacity:.36,metalness:.25,roughness:.12,transmission:.25}),
+ green:new THREE.MeshStandardMaterial({color:0x719b77,roughness:.8})
+};
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(100,100),mats.floor);floor.rotation.x=-Math.PI/2;floor.position.y=-.04;floor.receiveShadow=true;scene.add(floor);
+
+function box(parent,x,y,z,sx,sy,sz,mat,rotY=0){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat);m.position.set(x,y,z);m.rotation.y=rotY;m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function sphere(parent,x,y,z,r,mat,scale=[1,1,1]){const m=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),mat);m.position.set(x,y,z);m.scale.set(...scale);m.castShadow=true;parent.add(m);return m}
+function cylinder(parent,x,y,z,rt,rb,h,mat,seg=32){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m}
+function torus(parent,x,y,z,r,t,mat,rx=0){const m=new THREE.Mesh(new THREE.TorusGeometry(r,t,12,64),mat);m.position.set(x,y,z);m.rotation.x=rx;parent.add(m);return m}
+function textSprite(text,color="#e9e6dc",size=64){const c=document.createElement("canvas");c.width=512;c.height=128;const ctx=c.getContext("2d");ctx.clearRect(0,0,512,128);ctx.font=`500 ${size}px monospace`;ctx.fillStyle=color;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(text,256,64);const tex=new THREE.CanvasTexture(c);const mat=new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false});const sp=new THREE.Sprite(mat);sp.scale.set(4.2,1.05,1);return sp}
+function label(parent,text,x,y,z,color){const sp=textSprite(text,color,48);sp.position.set(x,y,z);parent.add(sp);return sp}
+function areaLight(x,y,z,color,intensity=40,dist=18){const l=new THREE.PointLight(color,intensity,dist,2);l.position.set(x,y,z);scene.add(l);return l}
+
+// Atrium / central crossroads
+box(scene,0,0,-2,18,.18,18,mats.dark);
+for(let i=-8;i<=8;i+=2){box(scene,i,.012,-2,.018,.02,18,new THREE.MeshBasicMaterial({color:0x48516c,transparent:true,opacity:.35}));box(scene,0,.012,i-2,18,.02,.018,new THREE.MeshBasicMaterial({color:0x48516c,transparent:true,opacity:.35}));}
+cylinder(scene,0,.55,-2,1.6,1.6,1.1,mats.dark,64);
+torus(scene,0,1.12,-2,1.45,.035,mats.lime);
+const core=sphere(scene,0,2.25,-2,.7,mats.glass,[1,1,1]);torus(scene,0,2.25,-2,1.05,.025,mats.coral,Math.PI/2);
+label(scene,"CURIOSITY",0,3.5,-2,"#d8ff68");
+areaLight(0,5,-2,0x8ba0ff,55,24);
+
+// Portal frames mark the four distinct zones
+function portal(x,z,color,title,rot=0){
+ const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);
+ const frameMat=new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.4,metalness:.4,roughness:.3});
+ box(g,-2,2,0,.18,4,.22,frameMat);box(g,2,2,0,.18,4,.22,frameMat);box(g,0,4,0,4.15,.18,.22,frameMat);
+ const glow=new THREE.Mesh(new THREE.PlaneGeometry(3.7,3.7),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.08,side:THREE.DoubleSide}));glow.position.set(0,2,0);g.add(glow);
+ label(g,title,0,4.55,0,"#f2eee5");
+ return g;
+}
+portal(-9,-2,0xd8ff68,"THE WORKROOM",Math.PI/2);
+portal(9,-2,0x718dff,"THE VIRTUAL", -Math.PI/2);
+portal(0,-13,0xe9d9b6,"THE MUSEUM",0);
+portal(0,9,0xff8d7e,"THE GARDEN",Math.PI);
+
+// Workroom: warm desk, books, lamp, boards
+const work=new THREE.Group();work.position.set(-15,0,-2);scene.add(work);areaLight(-15,5,-2,0xffc78d,48,18);
+box(work,0,.1,0,13,.2,13,new THREE.MeshStandardMaterial({color:0x292a32}));
+box(work,-1,1.1,-2,4,.22,2.2,mats.gold);
+for(let i=0;i<5;i++){box(work,-2.4+i*.55,1.42,-2,.42,.42,.5,[mats.coral,mats.blue,mats.green,mats.cream,mats.lime][i],(i-2)*.08);}
+cylinder(work,0,1.9,-2,.09,.09,1.1,mats.gold);
+sphere(work,0,2.55,-2,.35,mats.coral,[1,.75,1]);
+box(work,1.9,1.8,-4,2.6,2.7,.2,mats.dark);
+for(let i=0;i<3;i++){box(work,1.9,2.7-i*.72,-3.86,2.2,.035,.03,mats.lime)}
+// standing creative easel
+box(work,-4,1.45,1,.18,2.8,.18,mats.gold);box(work,-2.9,1.45,1,.18,2.8,.18,mats.gold);
+box(work,-3.45,2.1,1.08,2.2,1.7,.12,mats.coral,.05);
+label(work,"IDEAS → ACTION",-3.45,3.2,.95,"#171923");
+for(let i=0;i<4;i++){cylinder(work,3+i*.35,.6,2,.1,.1,1.2,mats.green);sphere(work,3+i*.35,1.35,2,.42,mats.green,[.7,1.1,.7]);}
+
+// Virtual room: dark open grid and glowing abstract sculptures
+const virtual=new THREE.Group();virtual.position.set(15,0,-2);scene.add(virtual);areaLight(15,5,-2,0x657cff,65,22);
+for(let i=-6;i<=6;i++){box(virtual,i*.75,.01,-2,.018,.018,12,new THREE.MeshBasicMaterial({color:0x586fff,transparent:true,opacity:.5}));box(virtual,0,.012,i*.75-2,10,.018,.018,new THREE.MeshBasicMaterial({color:0x586fff,transparent:true,opacity:.5}));}
+const vSphere=sphere(virtual,0,2,-2,1.15,mats.blue,[1,1,1]);torus(virtual,0,2,-2,1.8,.045,mats.lime,.65);torus(virtual,0,2,-2,2.3,.025,mats.coral,1.15);
+for(let i=0;i<7;i++){const a=i*Math.PI*2/7;const orb=sphere(virtual,Math.cos(a)*3,1.7+Math.sin(i*3)*.65,-2+Math.sin(a)*3,.24,i%2?mats.lime:mats.coral);torus(virtual,Math.cos(a)*3,1.7+Math.sin(i*3)*.65,-2+Math.sin(a)*3,.35,.018,mats.cream,Math.PI/2);}
+label(virtual,"IDEAS IN THE CLOUD",-0,5,-2,"#9fb0ff");
+
+// Museum: calm gallery with pedestals and personal-story objects
+const museum=new THREE.Group();museum.position.set(0,0,-18);scene.add(museum);areaLight(0,6,-18,0xffe4b7,58,22);
+box(museum,0,.05,0,14,.15,14,new THREE.MeshStandardMaterial({color:0x30313a}));
+for(let i=-1;i<=1;i++){box(museum,i*4,2,-5,.12,4,.12,mats.gold);box(museum,i*4,4,-5,3.8,.12,.12,mats.gold);}
+for(let i=0;i<3;i++){const x=(i-1)*4;box(museum,x,.75,-1.8,1.6,1.5,1.6,mats.dark);const orb=sphere(museum,x,2,-1.8,.48,[mats.cream,mats.coral,mats.blue][i]);torus(museum,x,2,-1.8,.75,.025,mats.gold,Math.PI/2);}
+box(museum,-3,2,3,3.2,2.3,.12,mats.cream);label(museum,"NINO / 200? ",-3,2,2.88,"#24242b");
+for(let i=0;i<5;i++){const p=sphere(museum,3+i*.35,1.2,3,.16,mats.gold);p.position.y=1.1+Math.sin(i)*.3;}
+
+// Garden: surreal floating shapes, oversized plants, coral + green
+const garden=new THREE.Group();garden.position.set(0,0,14);scene.add(garden);areaLight(0,6,14,0xff8d7e,50,24);
+const gardenFloor=new THREE.Mesh(new THREE.CircleGeometry(8,64),new THREE.MeshStandardMaterial({color:0x252e2c,roughness:.9}));gardenFloor.rotation.x=-Math.PI/2;gardenFloor.position.y=.03;garden.add(gardenFloor);
+for(let i=0;i<8;i++){const a=i*Math.PI/4;const x=Math.cos(a)*4,z=Math.sin(a)*4;const stem=cylinder(garden,x,1.4,z,.07,.1,2.8,mats.green);stem.rotation.z=Math.cos(a)*-.25;const bloom=sphere(garden,x+Math.cos(a)*.4,2.8,z+Math.sin(a)*.4,.62,i%2?mats.coral:mats.lime,[1.2,.65,1.2]);torus(garden,x,2.8,z,.85,.025,mats.cream,Math.PI/2);}
+const giant=sphere(garden,0,3,0,1.3,mats.coral,[1.2,1.6,1.2]);torus(garden,0,3,0,2.1,.04,mats.lime,Math.PI/2);
+for(let i=0;i<5;i++){const orb=sphere(garden,-4+i*2,3.5+Math.sin(i)*.8,-4+Math.cos(i)*3,.28,mats.glass);}
+
+// Add a few environmental architectural details
+for(const [x,z] of [[-9,-2],[9,-2],[0,-13],[0,9]]){cylinder(scene,x,.12,z,.4,.4,.24,mats.gold,32);}
+
+// Discovery objects and panel content
+const discoveryData=[
+ {id:"about",zone:"THE ATRIUM",title:"Hello, I'm Nino.",kicker:"THE PERSON BEHIND THE PERSPECTIVE",icon:"✳",position:[0,2.25,-2],body:`<p>I'm <strong>Nino Chargazia</strong>, a second-year Public Relations and Communications student at <strong>Caucasus University</strong>.</p><p>I'm interested in creativity, storytelling, and the way communication shapes people's perceptions. I enjoy exploring new ideas, observing the world around me, and finding creative ways to express them.</p><p>I'm curious and thoughtful, and I value meaningful communication and continuous learning. I'm eager to develop my skills, gain practical experience, and explore new opportunities in PR and communications.</p>`},
+ {id:"education",zone:"THE MUSEUM",title:"Where it begins.",kicker:"EDUCATION",icon:"⌁",position:[-4,2.8,-19.8],body:`<p><strong>Caucasus University</strong><br>Public Relations and Communications · Second year</p><p>My studies are helping me explore the relationship between people, media, ideas and the messages that shape how we see the world.</p><p><strong>Languages</strong></p><div class="tag-row"><span class="tag">Georgian — Native</span><span class="tag">English — B2–C1</span><span class="tag">Russian — B2</span><span class="tag">Korean — A1</span></div>`},
+ {id:"experience",zone:"THE WORKROOM",title:"Learning by doing.",kicker:"EXPERIENCE",icon:"◒",position:[-15,1.4,-4],body:`<p><strong>McDonald's Georgia</strong><br>Crew Member → Hostess</p><p>Started working at 14 as a Crew Member and later advanced to Hostess. Experience includes guest communication, hosting children's birthday parties and events, planning activities, coordinating event flow, and creating a welcoming atmosphere for children and parents.</p><p><strong>MAX MAX · Clothing store</strong></p><p>Content creation through filming, assembling videos and editing.</p>`},
+ {id:"skills",zone:"THE WORKROOM",title:"My creative toolkit.",kicker:"SKILLS & TOOLS",icon:"✣",position:[-12,2.4,1],body:`<p>I enjoy combining people skills with practical creative tools.</p><p><strong>Strengths</strong></p><div class="tag-row"><span class="tag">Teamwork</span><span class="tag">Organisation</span><span class="tag">Coordination</span><span class="tag">Presentations</span><span class="tag">Negotiation</span><span class="tag">Time management</span><span class="tag">Adaptability</span><span class="tag">Working under pressure</span></div><p><strong>Digital tools</strong></p><div class="tag-row"><span class="tag">Canva</span><span class="tag">Photoshop</span><span class="tag">CapCut</span><span class="tag">Microsoft Word</span><span class="tag">PowerPoint</span></div>`},
+ {id:"interests",zone:"THE GARDEN",title:"Things that move me.",kicker:"INTERESTS & INSPIRATION",icon:"♫",position:[0,4,14],body:`<p>My interests are ways of noticing details, collecting perspectives, and finding stories.</p><div class="tag-row"><span class="tag">Film & cinema analysis</span><span class="tag">Photography</span><span class="tag">Music & singing</span><span class="tag">Travel</span><span class="tag">New cultures</span><span class="tag">Learning languages</span><span class="tag">Digital media</span><span class="tag">Technology</span></div><p>Films teach me to notice what sits between the lines. Photography makes me pay attention to a single moment. Travel and languages remind me that every perspective has a story behind it.</p>`},
+ {id:"communication",zone:"THE VIRTUAL",title:"The power of a message.",kicker:"MY FIELD OF INTEREST",icon:"◎",position:[15,2,-2],body:`<p>Public Relations fascinates me because communication is never only about delivering information. It's about understanding people, building trust, shaping perception and creating meaningful connections.</p><p>I'm especially interested in the creative side of communication: how visuals, words, timing and context come together to make an idea memorable.</p>`},
+ {id:"future",zone:"THE GARDEN",title:"Still becoming.",kicker:"WHAT'S NEXT",icon:"↗",position:[4,3,18],body:`<p>I'm looking forward to gaining practical experience, developing my creative and strategic skills, and collaborating with people who care about meaningful ideas.</p><p>I'm open to opportunities that let me learn, contribute and keep discovering what communication can do.</p>`},
+ {id:"contact",zone:"THE ATRIUM",title:"Let's connect.",kicker:"THE NEXT CHAPTER",icon:"✉",position:[3,1.4,-4],body:`<p>Interested in collaborating, sharing an idea, or offering an opportunity?</p><p><strong>Email</strong><br><a href="mailto:ninochargazia07@gmail.com">ninochargazia07@gmail.com</a></p><p><strong>Phone</strong><br><a href="tel:+995555920020">+995 555 920 020</a></p><p>I'd love to hear from you.</p>`}
+];
+const interactables=[];
+const discoveryMaterial=new THREE.MeshStandardMaterial({color:0xd8ff68,emissive:0x8eaa35,emissiveIntensity:1.2,metalness:.3,roughness:.22});
+const ringMaterial=new THREE.MeshBasicMaterial({color:0xd8ff68,transparent:true,opacity:.85});
+discoveryData.forEach((d,i)=>{
+ const [x,y,z]=d.position;
+ const g=new THREE.Group();g.position.set(x,y,z);scene.add(g);
+ const core=sphere(g,0,0,0,.24,discoveryMaterial);
+ const ring=torus(g,0,0,0,.42,.025,ringMaterial,Math.PI/2);
+ const halo=new THREE.PointLight(0xd8ff68,2.2,4);g.add(halo);
+ const labelObj=textSprite(d.id.toUpperCase(),"#e8f0cf",38);labelObj.scale.set(2.8,.7,1);labelObj.position.y=.8;g.add(labelObj);
+ g.userData.discovery=d;interactables.push(g);
+});
+
+// Decorative floating dust
+const dustGeo=new THREE.BufferGeometry();const dustCount=520;const dustPositions=new Float32Array(dustCount*3);
+for(let i=0;i<dustCount;i++){dustPositions[i*3]=(Math.random()-.5)*65;dustPositions[i*3+1]=Math.random()*12;dustPositions[i*3+2]=(Math.random()-.5)*65;}
+dustGeo.setAttribute("position",new THREE.BufferAttribute(dustPositions,3));
+const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xbac7ff,size:.035,transparent:true,opacity:.55}));scene.add(dust);
+
+// Player controls: pointer lock on desktop; drag-look + touch d-pad on mobile
+let yaw=0,pitch=0,locked=false,started=false,nearby=null,activeIndex=0;
+const keys={};const velocity=new THREE.Vector3();const direction=new THREE.Vector3();
+const raycaster=new THREE.Raycaster();const screenCenter=new THREE.Vector2(0,0);
+const found=new Set();
+const $=s=>document.querySelector(s);
+const panel=$("#infoPanel"),prompt=$("#centerPrompt");
+function openDiscovery(d){activeIndex=discoveryData.indexOf(d);$("#panelNumber").textContent=`DISCOVERY ${String(activeIndex+1).padStart(2,"0")} / 08`;$("#panelIcon").textContent=d.icon;$("#panelKicker").textContent=d.kicker;$("#panelTitle").textContent=d.title;$("#panelBody").innerHTML=d.body;panel.classList.add("open");panel.setAttribute("aria-hidden","false");found.add(d.id);$("#foundCount").textContent=found.size;nearby=null;prompt.classList.remove("show");}
+function closeDiscovery(){panel.classList.remove("open");panel.setAttribute("aria-hidden","true");}
+function openNearby(){if(nearby)openDiscovery(nearby);}
+function updateNext(){const d=discoveryData[(activeIndex+1)%discoveryData.length];openDiscovery(d);}
+$("#closePanel").addEventListener("click",closeDiscovery);$("#nextDiscovery").addEventListener("click",updateNext);
+$("#startButton").addEventListener("click",()=>{started=true;$("#welcome").classList.add("hide");$("#helpModal").classList.add("open");if(innerWidth>700)canvas.requestPointerLock?.();});
+$("#gotIt").addEventListener("click",()=>{$("#helpModal").classList.remove("open");});
+$("#helpButton").addEventListener("click",()=>$("#helpModal").classList.add("open"));
+$("#closeHelp").addEventListener("click",()=>$("#helpModal").classList.remove("open"));
+document.addEventListener("pointerlockchange",()=>{locked=document.pointerLockElement===canvas;});
+document.addEventListener("mousemove",e=>{if(locked){yaw-=e.movementX*.0022;pitch-=e.movementY*.0018;pitch=Math.max(-1.15,Math.min(1.15,pitch));}});
+let touchLook=null;
+canvas.addEventListener("touchstart",e=>{if(e.touches.length===1&&e.touches[0].clientX>innerWidth*.42)touchLook={x:e.touches[0].clientX,y:e.touches[0].clientY};},{passive:true});
+canvas.addEventListener("touchmove",e=>{if(touchLook){const t=[...e.touches].find(t=>t.clientX>innerWidth*.42);if(t){yaw-=(t.clientX-touchLook.x)*.006;pitch-=(t.clientY-touchLook.y)*.004;pitch=Math.max(-1.1,Math.min(1.1,pitch));touchLook={x:t.clientX,y:t.clientY};}}},{passive:true});
+canvas.addEventListener("touchend",()=>touchLook=null);
+document.addEventListener("keydown",e=>{keys[e.code]=true;if(e.code==="KeyE")openNearby();if(e.code==="Escape")closeDiscovery();});
+document.addEventListener("keyup",e=>keys[e.code]=false);
+const touchKeys={};
+document.querySelectorAll("[data-move]").forEach(b=>{const k=b.dataset.move;const code={forward:"KeyW",back:"KeyS",left:"KeyA",right:"KeyD"}[k];b.addEventListener("touchstart",e=>{e.preventDefault();touchKeys[code]=true;},{passive:false});["touchend","touchcancel"].forEach(ev=>b.addEventListener(ev,()=>touchKeys[code]=false));});
+$("#mobileExplore").addEventListener("click",openNearby);
+canvas.addEventListener("click",()=>{if(started&&innerWidth>700&&!locked&&!panel.classList.contains("open"))canvas.requestPointerLock?.();});
+let soundOn=false,audioCtx;
+$("#soundButton").addEventListener("click",()=>{soundOn=!soundOn;$("#soundButton b").textContent=soundOn?"ON":"OFF";if(soundOn){audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();tone(440,.1);}});
+function tone(f,d){if(!soundOn||!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.025,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d);}
+function showZone(name){$("#locationName").textContent=name;const toast=$("#zoneToast");toast.textContent=name;toast.classList.add("show");clearTimeout(showZone.t);showZone.t=setTimeout(()=>toast.classList.remove("show"),1300);}
+let lastZone="";
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.04);
+ if(started&&!panel.classList.contains("open")&&!$("#helpModal").classList.contains("open")){
+  const f=keys.KeyW||keys.ArrowUp||touchKeys.KeyW;const b=keys.KeyS||keys.ArrowDown||touchKeys.KeyS;const l=keys.KeyA||keys.ArrowLeft||touchKeys.KeyA;const r=keys.KeyD||keys.ArrowRight||touchKeys.KeyD;
+  direction.set(0,0,0);if(f)direction.z-=1;if(b)direction.z+=1;if(l)direction.x-=1;if(r)direction.x+=1;
+  if(direction.lengthSq()>0){direction.normalize();const speed=(keys.ShiftLeft?7:4.1)*dt;const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));camera.position.addScaledVector(forward,-direction.z*speed);camera.position.addScaledVector(right,direction.x*speed);}
+  camera.position.x=THREE.MathUtils.clamp(camera.position.x,-23,23);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-25,23);camera.position.y=1.65;
+ }
+ camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch;
+ // Find nearest discovery in view and within reach.
+ let nearest=null,nearestDist=999;
+ interactables.forEach(g=>{g.rotation.y+=dt*.45;g.children[0].position.y=Math.sin(performance.now()*.0015+g.position.x)*.09;const d=camera.position.distanceTo(g.position);if(d<nearestDist&&d<4.2){nearest=g.userData.discovery;nearestDist=d;}});
+ nearby=nearest;
+ if(nearest){prompt.classList.add("show");}else{prompt.classList.remove("show");}
+ // Determine current area
+ const x=camera.position.x,z=camera.position.z;let zone="THE ATRIUM";
+ if(x < -8)zone="THE WORKROOM";else if(x>8)zone="THE VIRTUAL";else if(z < -9)zone="THE MUSEUM";else if(z>7)zone="THE GARDEN";
+ if(zone!==lastZone){lastZone=zone;showZone(zone);}
+ dust.rotation.y+=dt*.008;
+ renderer.render(scene,camera);
+}
+const clock=new THREE.Clock();
+function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));}
+window.addEventListener("resize",resize);
+$("#app").classList.add("ready");$("#loading").classList.add("hide");setTimeout(()=>$("#loading").remove(),700);
+showZone("THE ATRIUM");animate();
+
+</script>
+</body>
+</html>
